@@ -1,0 +1,25 @@
+name: social-platform-user-service
+
+services:
+  postgres:
+    image: postgres:19
+    container_name: social-platform-user-db
+    restart: "no"
+    environment:
+      POSTGRES_DB: user_service
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+      - ./postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d user_service"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  postgres_data:
